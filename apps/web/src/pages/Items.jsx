@@ -59,10 +59,10 @@ export function Items() {
                         {item.ItemType === 'itItems' ? 'Item' : item.ItemType}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">{item.OnHand}</TableCell>
-                    <TableCell className="text-right">{item.IsCommited}</TableCell>
-                    <TableCell className="text-right">{item.OnOrder}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(item.AvgPrice)}</TableCell>
+                    <TableCell className="text-right">{item.QuantityOnStock}</TableCell>
+                    <TableCell className="text-right">{item.QuantityOrderedByCustomers}</TableCell>
+                    <TableCell className="text-right">{item.QuantityOrderedFromVendors}</TableCell>
+                    <TableCell className="text-right">{formatCurrency(item.MovingAveragePrice)}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

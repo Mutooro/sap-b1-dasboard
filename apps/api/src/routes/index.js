@@ -16,5 +16,6 @@ router.use('/orders', require('./orders'));
 router.use('/customers', require('./customers'));
 router.use('/items', require('./items'));
 router.use('/reports', require('./reports'));
+router.use('/financials', require('./financials'));
 
 module.exports = router;

@@ -17,8 +17,8 @@ const filters = {
   openOrders: "DocumentStatus eq 'bost_Open'",
   closedOrders: "DocumentStatus eq 'bost_Close'",
   activeCustomers: "CardType eq 'cCustomer' and Frozen eq 'N'",
-  activeItems: "ItemType eq 'itItems' and Frozen eq 'N'",
-  lowStock: "OnHand lt MinInventory",
+  activeItems: "ItemType eq 'itItems' and Frozen eq 'tNO'",
+  lowStock: "QuantityOnStock lt MinInventory",
   today: (dateField) => `${dateField} eq '${new Date().toISOString().split('T')[0]}'`,
   dateRange: (dateField, start, end) => `${dateField} ge '${start}' and ${dateField} le '${end}'`,
 };
@@ -29,7 +29,7 @@ const filters = {
 const selects = {
   orderSummary: 'DocEntry,DocNum,CardCode,CardName,DocTotal,DocDate,DocDueDate,DocumentStatus',
   customerSummary: 'CardCode,CardName,CardType,Phone1,EmailAddress,Balance,Currency',
-  itemSummary: 'ItemCode,ItemName,ItemType,OnHand,IsCommited,OnOrder,AvgPrice,WarehouseCode',
+  itemSummary: 'ItemCode,ItemName,ItemType,QuantityOnStock,QuantityOrderedByCustomers,QuantityOrderedFromVendors,MovingAveragePrice,DefaultWarehouse',
   invoiceSummary: 'DocEntry,DocNum,CardCode,CardName,DocTotal,DocDate,DocumentStatus',
 };
 

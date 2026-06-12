@@ -77,4 +77,7 @@ export const api = {
     topCustomers: (limit = 10) =>
       b1Client.get(`/reports/top-customers?limit=${limit}`),
   },
+  financials: {
+    getProfitAndLoss: () => b1Client.get('/financials/pl'),
+  },
 };

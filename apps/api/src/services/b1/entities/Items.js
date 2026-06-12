@@ -14,7 +14,7 @@ class ItemsService {
     if (options.warehouse) {
       // Validate to prevent injection — warehouse codes are alphanumeric
       const safe = String(options.warehouse).replace(/[^A-Za-z0-9_-]/g, '');
-      params.$filter = `WarehouseCode eq '${safe}'`;
+      params.$filter = `DefaultWarehouse eq '${safe}'`;
     }
 
     return b1Service.get('Items', params);
@@ -31,15 +31,15 @@ class ItemsService {
     // Fixed: was using mismatched quotes around itItems
     return b1Service.get('Items', {
       $filter: filters.lowStock + " and ItemType eq 'itItems'",
-      $select: 'ItemCode,ItemName,OnHand,MinInventory,IsCommited',
-      $orderby: 'OnHand asc',
+      $select: 'ItemCode,ItemName,QuantityOnStock,MinInventory,QuantityOrderedByCustomers',
+      $orderby: 'QuantityOnStock asc',
     });
   }
 
   async inventoryValue() {
     return b1Service.get('Items', {
       $filter: "ItemType eq 'itItems'",
-      $select: 'ItemCode,ItemName,OnHand,AvgPrice',
+      $select: 'ItemCode,ItemName,QuantityOnStock,MovingAveragePrice',
       $top: 1000,
     });
   }

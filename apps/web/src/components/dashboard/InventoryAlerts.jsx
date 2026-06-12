@@ -56,7 +56,7 @@ export function InventoryAlerts() {
                 <TableRow key={item.ItemCode}>
                   <TableCell className="font-mono text-xs">{item.ItemCode}</TableCell>
                   <TableCell>{item.ItemName}</TableCell>
-                  <TableCell>{item.OnHand}</TableCell>
+                  <TableCell>{item.QuantityOnStock}</TableCell>
                   <TableCell>{item.MinInventory}</TableCell>
                   <TableCell>
                     <Badge variant="danger">Low Stock</Badge>
