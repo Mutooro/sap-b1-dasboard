@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   web:
     build:
@@ -7,10 +5,14 @@ services:
       dockerfile: docker/Dockerfile.web
     ports:
       - "3000:3000"
+    env_file:
+      - ../.env
     environment:
       - VITE_API_URL=http://localhost:3001/api
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+    restart: unless-stopped
 
   api:
     build:
@@ -18,17 +20,15 @@ services:
       dockerfile: docker/Dockerfile.api
     ports:
       - "3001:3001"
+    env_file:
+      - ../.env
     environment:
       - NODE_ENV=production
-      - PORT=3001
-      - B1_SL_URL=${B1_SL_URL}
-      - B1_COMPANY_DB=${B1_COMPANY_DB}
-      - B1_USER=${B1_USER}
-      - B1_PASSWORD=${B1_PASSWORD}
-      - JWT_SECRET=${JWT_SECRET}
       - REDIS_URL=redis://redis:6379
     depends_on:
-      - redis
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
 
   redis:
     image: redis:7-alpine
@@ -36,6 +36,12 @@ services:
       - "6379:6379"
     volumes:
       - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
 volumes:
   redis-data:
